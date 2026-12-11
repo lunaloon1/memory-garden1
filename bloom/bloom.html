@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bloom — A Collective Garden</title>
+  <link rel="stylesheet" href="bloom.css">
+  <script src="garden-art.js" defer></script>
+  <script src="bloom.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <span class="wordmark">bloom<span>.</span></span>
+    <p>A COLLECTIVE WATERCOLOR GARDEN</p>
+    <a class="header-link" href="index.html">Back to Memory Garden</a>
+  </header>
+
+  <main>
+    <noscript><p class="javascript-note">Enable JavaScript to plant a flower in Bloom.</p></noscript>
+    <section class="introduction">
+      <p class="eyebrow">MEMORY GARDEN / LUNALOON STUDIO</p>
+      <h1>Little moments.<br><em>Something beautiful.</em></h1>
+      <p class="description">A memory, a wish, a little color.<br>Leave a flower in a painting we make together.</p>
+      <a class="start-link" href="#create">Make a flower</a>
+    </section>
+
+    <section class="painting-section" id="painting-section" aria-label="Collective watercolor painting">
+      <div class="painting-toolbar">
+        <span id="count" aria-live="polite">A garden waiting to grow</span>
+        <button id="project" type="button" aria-pressed="false">View as installation</button>
+      </div>
+      <div class="painting-frame">
+        <canvas id="garden" role="img" aria-label="A watercolor landscape awaiting its first flower"></canvas>
+        <p class="painting-caption">a little of all of us.</p>
+      </div>
+      <p class="painting-note">An unfolding painting. Each flower, a moment left behind.</p>
+      <div class="painting-actions" hidden id="painting-actions">
+        <a href="#create">Plant another flower</a>
+        <button id="hide-marker" type="button">Hide the flower marker</button>
+      </div>
+    </section>
+
+    <section class="create-section" id="create">
+      <div class="create-copy">
+        <p class="eyebrow">YOUR PART OF THE PICTURE</p>
+        <h2>What will<br><em>you leave here?</em></h2>
+        <p>Your words are yours. Your flower becomes part of the garden.</p>
+        <div class="preview-wrap">
+          <canvas id="preview" width="360" height="440" role="img" aria-label="Preview of your watercolor flower"></canvas>
+          <span>YOUR FLOWER, IN WATERCOLOR</span>
+        </div>
+      </div>
+
+      <form id="form">
+        <label class="field-heading" for="memory"><span>A memory or a wish</span></label>
+        <textarea id="memory" maxlength="180" required autocomplete="off" placeholder="Something you hope for. Something you hold close." aria-describedby="privacy"></textarea>
+        <div class="text-details">
+          <p id="privacy">Never saved. Never shown. Only your flower remains.</p>
+          <span><span id="characters">0</span>/180</span>
+        </div>
+
+        <label class="field-heading" for="shape"><span>A shape that feels like you</span></label>
+        <select id="shape">
+          <option value="cosmos">Cosmos — soft &amp; open</option>
+          <option value="daisy">Daisy — delicate &amp; light</option>
+          <option value="star">Wildflower — a little untamed</option>
+        </select>
+
+        <label class="field-heading" for="color"><span>A little color</span></label>
+        <div class="color-controls">
+          <div class="swatches" aria-label="Petal colors">
+            <button type="button" class="swatch selected" data-color="#bd6782" style="--swatch:#bd6782" aria-label="Dusty rose" aria-pressed="true"></button>
+            <button type="button" class="swatch" data-color="#cc8b61" style="--swatch:#cc8b61" aria-label="Terracotta" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-color="#8c7aaa" style="--swatch:#8c7aaa" aria-label="Lavender" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-color="#718d86" style="--swatch:#718d86" aria-label="Sage" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-color="#c2a04c" style="--swatch:#c2a04c" aria-label="Ochre" aria-pressed="false"></button>
+          </div>
+          <label class="custom-color">Or yours <input id="color" type="color" value="#bd6782" aria-label="Choose a custom petal color"></label>
+        </div>
+
+        <label class="field-heading" for="fullness"><span>Room to bloom</span></label>
+        <input id="fullness" type="range" min="6" max="16" step="2" value="10">
+        <div class="range-labels"><span>A little delicate</span><span>A little fuller</span></div>
+
+        <fieldset class="plot-picker">
+          <legend class="field-heading"><span>Choose where it grows</span></legend>
+          <p id="plot-description">Pick a spot from the back of the garden to the front.</p>
+          <div class="plot-map" aria-describedby="plot-description">
+            <canvas id="plot-preview" width="420" height="180" aria-hidden="true"></canvas>
+            <label><input name="plot" type="radio" value="0" aria-label="Back left"><span></span></label>
+            <label><input name="plot" type="radio" value="1" aria-label="Back center"><span></span></label>
+            <label><input name="plot" type="radio" value="2" aria-label="Back right"><span></span></label>
+            <label><input name="plot" type="radio" value="3" aria-label="Middle left"><span></span></label>
+            <label><input name="plot" type="radio" value="4" aria-label="Middle center" checked><span></span></label>
+            <label><input name="plot" type="radio" value="5" aria-label="Middle right"><span></span></label>
+            <label><input name="plot" type="radio" value="6" aria-label="Front left"><span></span></label>
+            <label><input name="plot" type="radio" value="7" aria-label="Front center"><span></span></label>
+            <label><input name="plot" type="radio" value="8" aria-label="Front right"><span></span></label>
+          </div>
+          <p id="plot-name">Middle center</p>
+        </fieldset>
+
+        <button class="plant-button" type="submit">Plant my flower</button>
+        <p id="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <span>MEMORY GARDEN · LUNA HERNANDEZ</span>
+    <p id="storage-note">Flower settings stay in this browser.</p>
+    <button id="reset" type="button">Begin a new painting</button>
+  </footer>
+</body>
+</html>
